@@ -78,12 +78,5 @@ set_prop thunar /misc-thumbnail-mode string "THUNAR_THUMBNAIL_MODE_ALWAYS"
 # --- Power: huwag mag-lock agad ---
 set_prop xfce4-power-manager /xfce4-power-manager/show-tray-icon bool true
 
-# --- Wine: gumawa ng Windows "C:" drive sa background ---
-if command -v wineboot >/dev/null 2>&1 && [ ! -d "$HOME/.wine" ]; then
-  (WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" wineboot -i >/dev/null 2>&1 &)
-fi
-
 xdg-user-dirs-update >/dev/null 2>&1 || true
 touch "$STAMP"
-# I-reload ang panel at window manager para makita agad ang bagong settings
-(sleep 2; xfce4-panel -r >/dev/null 2>&1; xfwm4 --replace >/dev/null 2>&1 &) &

@@ -107,6 +107,7 @@ cp "$B"/branding/*.png "$B"/branding/*.svg /usr/share/ie/
 cp "$B/branding/ie-wallpaper.png" "$B/branding/ie-wallpaper-4k.png" "$B/branding/ie-login.png" /usr/share/backgrounds/ie/
 cp "$B/branding/ie-logo.svg" /usr/share/pixmaps/ie-logo.svg
 cp "$B/branding/ie-logo.png" /usr/share/pixmaps/ie-logo.png
+cp "$B/branding/ie-logo.png" /etc/skel/.face
 for s in 48 128 256; do
   mkdir -p "/usr/share/icons/hicolor/${s}x${s}/apps"
 done
