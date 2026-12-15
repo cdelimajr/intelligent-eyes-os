@@ -1,0 +1,8 @@
+#!/bin/sh
+# Tinatanggal ang mga live-USB-only na files sa na-install na system.
+rm -f /usr/share/applications/ie-install.desktop \
+      /etc/xdg/autostart/ie-live-session.desktop \
+      /usr/lib/ie/ie-live-session /usr/lib/ie/ie-install
+rm -rf /etc/calamares
+for h in /home/*; do rm -f "$h/Desktop/ie-install.desktop"; done
+exit 0

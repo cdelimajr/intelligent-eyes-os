@@ -1,0 +1,18 @@
+#!/bin/sh
+# Pinapatakbo ng installer sa bagong system. Pinipili ang tamang GRUB package:
+#   UEFI PC  -> grub-efi-amd64 + shim (Secure Boot)   [naka-install na]
+#   BIOS PC  -> grub-pc (para sa lumang Windows 7-era na PC)
+set -e
+export DEBIAN_FRONTEND=noninteractive
+if [ ! -d /sys/firmware/efi ]; then
+  ROOTDEV=$(findmnt -n -o SOURCE / | sed 's/\[.*//')
+  DISK=$(lsblk -no PKNAME "$ROOTDEV" 2>/dev/null | head -1)
+  if [ -n "$DISK" ]; then
+    echo "grub-pc grub-pc/install_devices multiselect /dev/$DISK" | debconf-set-selections
+  else
+    echo "grub-pc grub-pc/install_devices_empty boolean true" | debconf-set-selections
+  fi
+  apt-get install -y --no-download /opt/ie/debs/*.deb || dpkg -i --force-conflicts /opt/ie/debs/*.deb
+fi
+rm -rf /opt/ie/debs
+exit 0

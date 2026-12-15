@@ -1,0 +1,89 @@
+#!/bin/sh
+# IE (Intelligent Eyes): unang login setup - Windows-like na itsura at shortcuts.
+# Tumatakbo isang beses lang bawat user.
+STAMP="$HOME/.config/ie/firstrun-v1"
+[ -f "$STAMP" ] && exit 0
+mkdir -p "$HOME/.config/ie"
+
+set_prop() { # channel property type value
+  xfconf-query -c "$1" -p "$2" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"
+}
+
+# --- Itsura ---
+set_prop xsettings /Net/ThemeName string "Materia"
+set_prop xsettings /Net/IconThemeName string "Papirus"
+set_prop xsettings /Gtk/CursorThemeName string "DMZ-White"
+set_prop xsettings /Gtk/FontName string "Noto Sans 10"
+set_prop xsettings /Gtk/MonospaceFontName string "DejaVu Sans Mono 10"
+set_prop xsettings /Xft/Antialias int 1
+set_prop xsettings /Xft/HintStyle string "hintslight"
+set_prop xsettings /Xft/RGBA string "rgb"
+set_prop xfwm4 /general/theme string "Materia"
+set_prop xfwm4 /general/title_font string "Noto Sans Bold 10"
+set_prop xfwm4 /general/title_alignment string "left"
+set_prop xfwm4 /general/button_layout string "O|HMC"
+set_prop xfwm4 /general/tile_on_move bool true
+set_prop xfwm4 /general/snap_to_border bool true
+set_prop xfwm4 /general/wrap_windows bool false
+set_prop xfwm4 /general/placement_ratio int 100
+set_prop xfwm4 /general/placement_mode string "center"
+set_prop xfwm4 /general/use_compositing bool true
+
+# --- Desktop: wallpaper at icons (This PC / Home, Recycle Bin, USB) ---
+WP=/usr/share/backgrounds/ie/ie-wallpaper.png
+for out in $(xrandr --query 2>/dev/null | awk '/ connected/{print $1}') Virtual-1 Virtual1 default; do
+  for ws in 0 1 2 3; do
+    set_prop xfce4-desktop "/backdrop/screen0/monitor${out}/workspace${ws}/last-image" string "$WP"
+    set_prop xfce4-desktop "/backdrop/screen0/monitor${out}/workspace${ws}/image-style" int 5
+  done
+done
+set_prop xfce4-desktop /desktop-icons/style int 2
+set_prop xfce4-desktop /desktop-icons/icon-size int 48
+set_prop xfce4-desktop /desktop-icons/file-icons/show-home bool true
+set_prop xfce4-desktop /desktop-icons/file-icons/show-trash bool true
+set_prop xfce4-desktop /desktop-icons/file-icons/show-filesystem bool false
+set_prop xfce4-desktop /desktop-icons/file-icons/show-removable bool true
+
+# --- Windows keyboard shortcuts ---
+K=xfce4-keyboard-shortcuts
+set_prop $K "/commands/custom/Super_L" string "xfce4-popup-whiskermenu"
+set_prop $K "/commands/custom/Super_R" string "xfce4-popup-whiskermenu"
+set_prop $K "/commands/custom/<Primary>Escape" string "xfce4-popup-whiskermenu"
+set_prop $K "/commands/custom/<Super>e" string "thunar"
+set_prop $K "/commands/custom/<Super>r" string "xfce4-appfinder --collapsed"
+set_prop $K "/commands/custom/<Super>s" string "catfish"
+set_prop $K "/commands/custom/<Super>i" string "xfce4-settings-manager"
+set_prop $K "/commands/custom/<Super>l" string "xflock4"
+set_prop $K "/commands/custom/<Super>p" string "xfce4-display-settings --minimal"
+set_prop $K "/commands/custom/<Super>x" string "xfce4-session-logout"
+set_prop $K "/commands/custom/<Primary><Shift>Escape" string "xfce4-taskmanager"
+set_prop $K "/commands/custom/<Primary><Alt>Delete" string "xfce4-taskmanager"
+set_prop $K "/commands/custom/Print" string "xfce4-screenshooter -f -s ~/Pictures"
+set_prop $K "/commands/custom/<Super><Shift>s" string "xfce4-screenshooter -r -c"
+set_prop $K "/commands/custom/<Alt>Print" string "xfce4-screenshooter -w -s ~/Pictures"
+set_prop $K "/xfwm4/custom/<Super>d" string "show_desktop_key"
+set_prop $K "/xfwm4/custom/<Super>Up" string "maximize_window_key"
+set_prop $K "/xfwm4/custom/<Super>Down" string "hide_window_key"
+set_prop $K "/xfwm4/custom/<Super>Left" string "tile_left_key"
+set_prop $K "/xfwm4/custom/<Super>Right" string "tile_right_key"
+set_prop $K "/xfwm4/custom/<Alt>F4" string "close_window_key"
+set_prop $K "/xfwm4/custom/<Alt>Tab" string "cycle_windows_key"
+
+# --- Thunar parang File Explorer ---
+set_prop thunar /last-view string "ThunarDetailsView"
+set_prop thunar /misc-single-click bool false
+set_prop thunar /last-show-hidden bool false
+set_prop thunar /misc-thumbnail-mode string "THUNAR_THUMBNAIL_MODE_ALWAYS"
+
+# --- Power: huwag mag-lock agad ---
+set_prop xfce4-power-manager /xfce4-power-manager/show-tray-icon bool true
+
+# --- Wine: gumawa ng Windows "C:" drive sa background ---
+if command -v wineboot >/dev/null 2>&1 && [ ! -d "$HOME/.wine" ]; then
+  (WINEDEBUG=-all WINEDLLOVERRIDES="mscoree,mshtml=" wineboot -i >/dev/null 2>&1 &)
+fi
+
+xdg-user-dirs-update >/dev/null 2>&1 || true
+touch "$STAMP"
+# I-reload ang panel at window manager para makita agad ang bagong settings
+(sleep 2; xfce4-panel -r >/dev/null 2>&1; xfwm4 --replace >/dev/null 2>&1 &) &
