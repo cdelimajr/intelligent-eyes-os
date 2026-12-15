@@ -102,7 +102,7 @@ stage_iso() {
   local kver
   kver="$(ls -1 "$CHROOT"/boot/vmlinuz-* | sed 's|.*/vmlinuz-||' | sort -V | tail -1)"
   [ -n "$kver" ] || die "Walang kernel sa chroot"
-  cp "$CHROOT/boot/vmlinuz-$kver" "$IMAGE/casper/vmlinuz"
+  install -m 0644 "$CHROOT/boot/vmlinuz-$kver" "$IMAGE/casper/vmlinuz"
   cp "$CHROOT/boot/initrd.img-$kver" "$IMAGE/casper/initrd"
 
   chroot "$CHROOT" dpkg-query -W --showformat='${Package} ${Version}\n' > "$IMAGE/casper/filesystem.manifest"

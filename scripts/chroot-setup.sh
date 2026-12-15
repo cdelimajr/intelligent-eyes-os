@@ -38,6 +38,12 @@ Package: snapd
 Pin: release a=*
 Pin-Priority: -10
 EOF
+# IE OS ay Xfce lang: harangin ang GNOME desktop na hinihila ng "recommends"
+cat > /etc/apt/preferences.d/ie-no-gnome <<'EOF'
+Package: gdm3 gnome-shell gnome-shell-common ubuntu-session ubuntu-desktop ubuntu-desktop-minimal gnome-session gnome-control-center gnome-remote-desktop gnome-initial-setup mutter yaru-theme-gnome-shell
+Pin: release a=*
+Pin-Priority: -10
+EOF
 dpkg --add-architecture i386
 apt-get update
 "${APT[@]}" dist-upgrade
@@ -87,7 +93,11 @@ mkdir -p /opt/ie/debs
 
 log "Paglilinis ng hindi kailangan"
 "${APT[@]}" purge snapd ubuntu-advantage-tools ubuntu-pro-client ubuntu-pro-client-l10n \
-  apport apport-symptoms popularity-contest whoopsie 2>/dev/null || true
+  apport apport-symptoms popularity-contest whoopsie \
+  gdm3 gnome-shell gnome-shell-common ubuntu-session gnome-control-center gnome-remote-desktop \
+  gnome-initial-setup mutter yaru-theme-gnome-shell 2>/dev/null || true
+echo /usr/sbin/lightdm > /etc/X11/default-display-manager
+ln -sf /lib/systemd/system/lightdm.service /etc/systemd/system/display-manager.service
 "${APT[@]}" autoremove --purge
 
 log "IE branding at Windows-like na settings"
