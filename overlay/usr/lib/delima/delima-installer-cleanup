@@ -1,0 +1,8 @@
+#!/bin/sh
+# Tinatanggal ang mga live-USB-only na files sa na-install na system.
+rm -f /usr/share/applications/delima-install.desktop \
+      /etc/xdg/autostart/delima-live-session.desktop \
+      /usr/lib/delima/delima-live-session /usr/lib/delima/delima-install
+rm -rf /etc/calamares
+for h in /home/*; do rm -f "$h/Desktop/delima-install.desktop"; done
+exit 0

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Bubuksan ang Delima installer (Calamares) bilang administrator.
+exec sudo -E calamares "$@"

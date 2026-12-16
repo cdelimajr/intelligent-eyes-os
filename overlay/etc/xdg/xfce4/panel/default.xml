@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- IE (Intelligent Eyes): Windows-style na taskbar sa ibaba -->
+<!-- Delima OS: Windows-style na taskbar sa ibaba -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
     <value type="int" value="1"/>
-    <property name="dark-mode" type="bool" value="true"/>
+    <property name="dark-mode" type="bool" value="false"/>
     <property name="panel-1" type="empty">
       <property name="position" type="string" value="p=10;x=0;y=0"/>
       <property name="length" type="double" value="100"/>
@@ -16,10 +16,10 @@
       <property name="autohide-behavior" type="uint" value="0"/>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="0.07"/>
-        <value type="double" value="0.09"/>
-        <value type="double" value="0.15"/>
-        <value type="double" value="0.92"/>
+        <value type="double" value="0.93"/>
+        <value type="double" value="0.94"/>
+        <value type="double" value="0.96"/>
+        <value type="double" value="0.95"/>
       </property>
       <property name="plugin-ids" type="array">
         <value type="int" value="1"/>
@@ -40,7 +40,7 @@
   <property name="plugins" type="empty">
     <!-- Start button -->
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="ie-start"/>
+      <property name="button-icon" type="string" value="delima-start"/>
       <property name="button-title" type="string" value="Start"/>
       <property name="show-button-title" type="bool" value="false"/>
       <property name="show-button-icon" type="bool" value="true"/>

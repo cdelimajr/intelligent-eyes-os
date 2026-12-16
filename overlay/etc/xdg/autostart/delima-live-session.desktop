@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Delima Live Session
+Exec=/usr/lib/delima/delima-live-session
+OnlyShowIn=XFCE;
+NoDisplay=true

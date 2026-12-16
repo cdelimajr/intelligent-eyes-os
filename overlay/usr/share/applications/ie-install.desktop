@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Install IE (Intelligent Eyes)
-GenericName=Install the OS on this computer
-Comment=I-install ang IE sa hard drive / SSD ng computer na ito
-Exec=/usr/lib/ie/ie-install
-Icon=ie-logo
-Terminal=false
-Categories=System;

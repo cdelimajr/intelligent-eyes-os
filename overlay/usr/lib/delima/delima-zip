@@ -1,0 +1,11 @@
+#!/bin/sh
+# Gamit: delima-zip <folder> <pangalan1> [pangalan2 ...]  ->  gumagawa ng <pangalan1>.zip
+cd "$1" || exit 1; shift
+base="${1%.*}"; [ -n "$base" ] || base="$1"
+out="$base.zip"; n=2
+while [ -e "$out" ]; do out="$base ($n).zip"; n=$((n+1)); done
+if zip -r -q "$out" "$@"; then
+  notify-send -i package-x-generic "Compressed" "$out" 2>/dev/null || true
+else
+  notify-send -i dialog-error "Could not create $out" 2>/dev/null || true
+fi

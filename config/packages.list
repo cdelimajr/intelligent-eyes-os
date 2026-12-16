@@ -1,4 +1,4 @@
-# IE (Intelligent Eyes) OS - listahan ng mga package
+# Delima OS - listahan ng mga package
 # Isang package bawat linya. Ang mga linyang nagsisimula sa # ay comment.
 
 ## --- Base system at kernel (bagong kernel para sa pinakabagong hardware) ---
@@ -36,6 +36,10 @@ efibootmgr
 os-prober
 
 ## --- Hardware support: graphics, wifi, bluetooth, printer, sound ---
+iw
+rfkill
+wireless-regdb
+xclip
 xserver-xorg
 xserver-xorg-video-all
 xserver-xorg-input-all

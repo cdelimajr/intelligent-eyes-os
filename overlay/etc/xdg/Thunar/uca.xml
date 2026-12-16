@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Delima OS: dagdag na right-click menu sa File Explorer (parang Windows) -->
+<actions>
+<action>
+  <icon>utilities-terminal</icon>
+  <name>Open in Terminal</name>
+  <submenu></submenu>
+  <unique-id>delima-open-terminal</unique-id>
+  <command>exo-open --working-directory %f --launch TerminalEmulator</command>
+  <description>Open a command prompt in this folder</description>
+  <range></range>
+  <patterns>*</patterns>
+  <startup-notify/>
+  <directories/>
+</action>
+<action>
+  <icon>package-x-generic</icon>
+  <name>Compress to ZIP file</name>
+  <submenu></submenu>
+  <unique-id>delima-compress-zip</unique-id>
+  <command>/usr/lib/delima/delima-zip %d %N</command>
+  <description>Put the selected items in a .zip file</description>
+  <range>*</range>
+  <patterns>*</patterns>
+  <directories/>
+  <audio-files/>
+  <image-files/>
+  <other-files/>
+  <text-files/>
+  <video-files/>
+</action>
+<action>
+  <icon>archive-extract</icon>
+  <name>Extract All...</name>
+  <submenu></submenu>
+  <unique-id>delima-extract-all</unique-id>
+  <command>xarchiver --extract %f</command>
+  <description>Extract the files from this archive</description>
+  <range>*</range>
+  <patterns>*.zip;*.rar;*.7z;*.tar;*.tar.gz;*.tgz;*.tar.xz;*.tar.bz2;*.gz;*.xz;*.bz2;*.iso;*.cab</patterns>
+  <other-files/>
+</action>
+<action>
+  <icon>preferences-desktop-wallpaper</icon>
+  <name>Set as desktop background</name>
+  <submenu></submenu>
+  <unique-id>delima-set-wallpaper</unique-id>
+  <command>/usr/lib/delima/delima-set-wallpaper %f</command>
+  <description>Use this picture as the desktop background</description>
+  <range>1</range>
+  <patterns>*</patterns>
+  <image-files/>
+</action>
+<action>
+  <icon>edit-copy</icon>
+  <name>Copy as path</name>
+  <submenu></submenu>
+  <unique-id>delima-copy-path</unique-id>
+  <command>sh -c 'printf "%%s" "$1" | xclip -selection clipboard' _ %f</command>
+  <description>Copy the full location of this item</description>
+  <range>1</range>
+  <patterns>*</patterns>
+  <directories/>
+  <audio-files/>
+  <image-files/>
+  <other-files/>
+  <text-files/>
+  <video-files/>
+</action>
+<action>
+  <icon>system-search</icon>
+  <name>Search in this folder</name>
+  <submenu></submenu>
+  <unique-id>delima-search-here</unique-id>
+  <command>catfish --path=%f</command>
+  <description>Find files in this folder</description>
+  <range></range>
+  <patterns>*</patterns>
+  <directories/>
+</action>
+<action>
+  <icon>text-editor</icon>
+  <name>Edit with Notepad</name>
+  <submenu></submenu>
+  <unique-id>delima-edit-notepad</unique-id>
+  <command>mousepad %F</command>
+  <description>Open in Notepad</description>
+  <range>*</range>
+  <patterns>*</patterns>
+  <text-files/>
+</action>
+</actions>

@@ -1,5 +1,5 @@
 ---
-componentName: ie
+componentName: delima
 welcomeStyleCalamares: false
 welcomeExpandingLogo: true
 windowExpanding: normal
@@ -9,22 +9,22 @@ sidebar: widget
 navigation: widget
 
 strings:
-    productName:         "IE (Intelligent Eyes)"
-    shortProductName:    "IE"
+    productName:         "Delima OS"
+    shortProductName:    "Delima"
     version:             "1.0"
     shortVersion:        "1.0"
-    versionedName:       "IE (Intelligent Eyes) 1.0"
-    shortVersionedName:  "IE 1.0"
-    bootloaderEntryName: "IE"
+    versionedName:       "Delima OS 1.0"
+    shortVersionedName:  "Delima 1.0"
+    bootloaderEntryName: "Delima"
     productUrl:          "https://github.com/cdelimajr/intelligent-eyes-os"
     supportUrl:          "https://github.com/cdelimajr/intelligent-eyes-os/issues"
     knownIssuesUrl:      "https://github.com/cdelimajr/intelligent-eyes-os/issues"
     releaseNotesUrl:     "https://github.com/cdelimajr/intelligent-eyes-os"
 
 images:
-    productLogo:         "ie-logo.png"
-    productIcon:         "ie-logo.png"
-    productWelcome:      "ie-wordmark.png"
+    productLogo:         "delima-logo.png"
+    productIcon:         "delima-logo.png"
+    productWelcome:      "delima-wordmark.png"
 
 slideshow:               "show.qml"
 slideshowAPI:            2

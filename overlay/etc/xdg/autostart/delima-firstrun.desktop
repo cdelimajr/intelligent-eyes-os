@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=IE First Run Setup
-Exec=/usr/lib/ie/ie-firstrun
+Name=Delima First Run Setup
+Exec=/usr/lib/delima/delima-firstrun
 OnlyShowIn=XFCE;
 NoDisplay=true
 X-GNOME-Autostart-Phase=Initialization

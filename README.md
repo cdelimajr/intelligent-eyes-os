@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="branding/ie-logo.svg" width="128" alt="IE logo"/>
+  <img src="branding/delima-logo.svg" width="128" alt="Delima logo"/>
 </p>
 
-<h1 align="center">IE (Intelligent Eyes) OS</h1>
+<h1 align="center">Delima OS</h1>
 
 <p align="center">
 Magaan, mabilis, at pamilyar na operating system na parang Windows.<br/>
@@ -11,15 +11,17 @@ Batay sa Ubuntu 24.04 LTS (Debian family) + Xfce desktop.
 
 ---
 
-## Ano ang IE?
+## Ano ang Delima OS?
 
-Ang **IE (Intelligent Eyes)** ay isang lightweight na Linux OS na inayos para **gumana at magmukhang Windows**:
+Ang **Delima OS** (dating "IE - Intelligent Eyes") ay isang lightweight na Linux OS na inayos para **gumana at magmukhang Windows**:
 
-| Parang Windows | Sa IE |
+| Parang Windows | Sa Delima |
 |---|---|
-| Start menu (Windows key) | **Start** button na may IE logo, may search |
+| Start menu (Windows key) | **Start** button na may Delima logo, may search |
 | Taskbar sa ibaba | Taskbar na may naka-pin na apps, system tray, orasan at petsa |
-| File Explorer (Win+E) | **File Explorer** (Thunar) |
+| File Explorer (Win+E) | **File Explorer**: sidebar (Desktop, Downloads, Documents...), columns na Name / Date modified / Type / Size, tabs, search |
+| Right-click menu | New > Text Document / Document / Spreadsheet / Presentation, Extract All, Compress to ZIP, Open in Terminal, Copy as path, Set as desktop background, Properties |
+| LAN at Wi-Fi | Awtomatikong kumokonekta ang LAN; Wi-Fi sa icon sa taskbar |
 | Control Panel / Settings (Win+I) | **Settings** |
 | Task Manager (Ctrl+Shift+Esc, Ctrl+Alt+Del) | **Task Manager** |
 | Snipping Tool (Win+Shift+S), Print Screen | Screenshot tool |
@@ -32,8 +34,8 @@ Ang **IE (Intelligent Eyes)** ay isang lightweight na Linux OS na inayos para **
 
 | Kategorya | App sa Start menu | (Totoong pangalan) |
 |---|---|---|
-| Office | IE Writer (Word), IE Calc (Excel), IE Impress (PowerPoint) | LibreOffice, bukas ang .docx/.xlsx/.pptx |
-| Compressor (parang WinRAR) | IE Zip + right-click "Extract here / Compress" | Xarchiver + 7-Zip + unrar (zip, rar, 7z, tar) |
+| Office | Delima Docs, Delima Sheets, Delima Slides | LibreOffice na may ribbon-style na menu, Office-style icons, Calibri-compatible na font, at default na save bilang .docx/.xlsx/.pptx |
+| Compressor (parang WinRAR) | Delima Zip + right-click "Extract here / Compress" | Xarchiver + 7-Zip + unrar (zip, rar, 7z, tar) |
 | Photo editor | Photo Editor | GIMP |
 | Paint | Paint | Drawing |
 | Image viewer | Photos | Ristretto |
@@ -65,7 +67,7 @@ cd intelligent-eyes-os
 sudo ./build.sh
 ```
 
-Lalabas ang ISO sa `out/IE-OS-1.0-amd64.iso` (kasama ang `.sha256`).
+Lalabas ang ISO sa `out/Delima-OS-1.0-amd64.iso` (kasama ang `.sha256`).
 
 Iba pang commands:
 
@@ -80,25 +82,28 @@ sudo ./build.sh clean    # burahin ang work/ folder
 1. Gumamit ng USB na **8 GB pataas** (mabubura ang laman nito).
 2. Isulat ang ISO sa USB:
    - **Sa Windows:** [Rufus](https://rufus.ie) (piliin ang ISO, "DD Image mode" kung tatanungin) o [balenaEtcher](https://etcher.balena.io)
-   - **Sa Linux:** `sudo dd if=IE-OS-1.0-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
+   - **Sa Linux:** `sudo dd if=Delima-OS-1.0-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync`
 3. I-boot ang PC mula sa USB (karaniwang F12, F11, F9, Esc o F2 habang nag-o-on).
-4. Piliin ang **"Try or Install IE (Intelligent Eyes)"**. Makikita mo ang desktop at masusubukan mo muna.
-5. I-double click ang **"Install IE (Intelligent Eyes)"** sa desktop at sundin ang installer
+4. Piliin ang **"Try or Install Delima OS"**. Makikita mo ang desktop at masusubukan mo muna.
+5. I-double click ang **"Install Delima OS"** sa desktop at sundin ang installer
    (wika, oras, keyboard, disk, user account).
 
 > Tip: Kung itim ang screen sa lumang PC, piliin ang **"Safe Graphics"** sa boot menu.
 
-## Paano baguhin ang IE
+## Paano baguhin ang Delima OS
 
 | Gusto mong baguhin | File |
 |---|---|
-| Pangalan, version, timezone, browser | `config/ie.conf` |
+| Pangalan, version, timezone, browser | `config/delima.conf` |
 | Mga app na naka-install | `config/packages.list` |
 | Logo at wallpaper | `branding/*.svg` |
 | Taskbar at Start menu | `overlay/etc/xdg/xfce4/panel/default.xml` |
-| Theme, shortcuts, wallpaper ng bagong user | `overlay/usr/lib/ie/ie-firstrun` |
+| Theme, shortcuts, wallpaper ng bagong user | `overlay/usr/lib/delima/delima-firstrun` |
 | Boot menu ng USB | `iso/boot/grub/grub.cfg` |
 | Installer | `calamares/` |
+| LibreOffice settings (ribbon, fonts, save format) | `overlay/usr/lib/libreoffice/share/registry/delima.xcd` |
+| Right-click menu ng File Explorer | `overlay/etc/xdg/Thunar/uca.xml` |
+| "New" na mga file sa right-click | `overlay/etc/skel/Templates/` |
 | Lahat ng ibang setup | `scripts/chroot-setup.sh` |
 
 ## Paano ito gumagana
@@ -110,6 +115,6 @@ sudo ./build.sh clean    # burahin ang work/ folder
 
 ## License
 
-Ang build scripts at IE branding ay malayang gamitin at baguhin. Ang bawat app ay may sariling open-source license
+Ang build scripts at Delima branding ay malayang gamitin at baguhin. Ang bawat app ay may sariling open-source license
 (LibreOffice: MPL, GIMP: GPL, atbp.). Hindi ito produkto ng Microsoft; ang "parang Windows" ay tumutukoy lang sa
 pamilyar na paraan ng paggamit.

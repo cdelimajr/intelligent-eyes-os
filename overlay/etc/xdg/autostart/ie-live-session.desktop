@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=IE Live Session
-Exec=/usr/lib/ie/ie-live-session
-OnlyShowIn=XFCE;
-NoDisplay=true

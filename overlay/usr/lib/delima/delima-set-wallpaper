@@ -1,0 +1,7 @@
+#!/bin/sh
+# Gamit: delima-set-wallpaper <larawan>
+img="$(readlink -f "$1")"
+[ -f "$img" ] || exit 1
+for p in $(xfconf-query -c xfce4-desktop -l | grep '/last-image$'); do
+  xfconf-query -c xfce4-desktop -p "$p" -s "$img"
+done

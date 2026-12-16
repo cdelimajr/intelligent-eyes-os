@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Delima OS
+GenericName=Install the OS on this computer
+Comment=I-install ang Delima sa hard drive / SSD ng computer na ito
+Exec=/usr/lib/delima/delima-install
+Icon=delima-logo
+Terminal=false
+Categories=System;

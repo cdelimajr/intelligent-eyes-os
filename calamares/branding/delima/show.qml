@@ -17,21 +17,21 @@ Presentation {
     Rectangle { anchors.fill: parent; color: "#0b1e46"; z: -1 }
 
     Slide {
-        Image { id: bg1; source: "ie-wallpaper.png"; width: parent.width; height: parent.height
+        Image { id: bg1; source: "delima-wallpaper.png"; width: parent.width; height: parent.height
                 fillMode: Image.PreserveAspectCrop; opacity: 0.55 }
         Text { anchors.centerIn: parent; width: parent.width * 0.8; color: "white"
                font.pixelSize: 26; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter
-               text: "Welcome to IE (Intelligent Eyes)<br/><br/><font size='3'>Magaan, mabilis, at pamilyar na parang Windows.</font>" }
+               text: "Welcome to Delima OS<br/><br/><font size='3'>Magaan, mabilis, at pamilyar na parang Windows.</font>" }
     }
     Slide {
-        Image { source: "ie-wallpaper.png"; width: parent.width; height: parent.height
+        Image { source: "delima-wallpaper.png"; width: parent.width; height: parent.height
                 fillMode: Image.PreserveAspectCrop; opacity: 0.55 }
         Text { anchors.centerIn: parent; width: parent.width * 0.8; color: "white"
                font.pixelSize: 22; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter
-               text: "Office, Photo Editor, Paint, Video Editor, Music Player, Audio Editor, Camera at IE Zip — naka-install na lahat." }
+               text: "Office, Photo Editor, Paint, Video Editor, Music Player, Audio Editor, Camera at Delima Zip — naka-install na lahat." }
     }
     Slide {
-        Image { source: "ie-wallpaper.png"; width: parent.width; height: parent.height
+        Image { source: "delima-wallpaper.png"; width: parent.width; height: parent.height
                 fillMode: Image.PreserveAspectCrop; opacity: 0.55 }
         Text { anchors.centerIn: parent; width: parent.width * 0.8; color: "white"
                font.pixelSize: 22; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter

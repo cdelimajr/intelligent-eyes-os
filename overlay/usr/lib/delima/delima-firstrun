@@ -1,16 +1,16 @@
 #!/bin/sh
-# IE (Intelligent Eyes): unang login setup - Windows-like na itsura at shortcuts.
+# Delima OS: unang login setup - Windows-like na itsura at shortcuts.
 # Tumatakbo isang beses lang bawat user.
-STAMP="$HOME/.config/ie/firstrun-v1"
+STAMP="$HOME/.config/delima/firstrun-v1"
 [ -f "$STAMP" ] && exit 0
-mkdir -p "$HOME/.config/ie"
+mkdir -p "$HOME/.config/delima"
 
 set_prop() { # channel property type value
   xfconf-query -c "$1" -p "$2" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"
 }
 
 # --- Itsura ---
-set_prop xsettings /Net/ThemeName string "Materia"
+set_prop xsettings /Net/ThemeName string "Materia-light"
 set_prop xsettings /Net/IconThemeName string "Papirus"
 set_prop xsettings /Gtk/CursorThemeName string "DMZ-White"
 set_prop xsettings /Gtk/FontName string "Noto Sans 10"
@@ -18,7 +18,7 @@ set_prop xsettings /Gtk/MonospaceFontName string "DejaVu Sans Mono 10"
 set_prop xsettings /Xft/Antialias int 1
 set_prop xsettings /Xft/HintStyle string "hintslight"
 set_prop xsettings /Xft/RGBA string "rgb"
-set_prop xfwm4 /general/theme string "Materia"
+set_prop xfwm4 /general/theme string "Materia-light"
 set_prop xfwm4 /general/title_font string "Noto Sans Bold 10"
 set_prop xfwm4 /general/title_alignment string "left"
 set_prop xfwm4 /general/button_layout string "O|HMC"
@@ -30,7 +30,7 @@ set_prop xfwm4 /general/placement_mode string "center"
 set_prop xfwm4 /general/use_compositing bool true
 
 # --- Desktop: wallpaper at icons (This PC / Home, Recycle Bin, USB) ---
-WP=/usr/share/backgrounds/ie/ie-wallpaper.png
+WP=/usr/share/backgrounds/delima/delima-wallpaper.png
 for out in $(xrandr --query 2>/dev/null | awk '/ connected/{print $1}') Virtual-1 Virtual1 default; do
   for ws in 0 1 2 3; do
     set_prop xfce4-desktop "/backdrop/screen0/monitor${out}/workspace${ws}/last-image" string "$WP"
@@ -69,11 +69,40 @@ set_prop $K "/xfwm4/custom/<Super>Right" string "tile_right_key"
 set_prop $K "/xfwm4/custom/<Alt>F4" string "close_window_key"
 set_prop $K "/xfwm4/custom/<Alt>Tab" string "cycle_windows_key"
 
-# --- Thunar parang File Explorer ---
-set_prop thunar /last-view string "ThunarDetailsView"
-set_prop thunar /misc-single-click bool false
-set_prop thunar /last-show-hidden bool false
-set_prop thunar /misc-thumbnail-mode string "THUNAR_THUMBNAIL_MODE_ALWAYS"
+# --- File Explorer (Thunar) na parang Windows 11 ---
+T=thunar
+set_prop $T /last-view string "ThunarDetailsView"
+set_prop $T /last-location-bar string "ThunarLocationButtons"
+set_prop $T /last-side-pane string "ThunarShortcutsPane"
+set_prop $T /last-menubar-visible bool false
+set_prop $T /last-statusbar-visible bool true
+set_prop $T /last-window-width int 1000
+set_prop $T /last-window-height int 680
+set_prop $T /last-separator-position int 220
+set_prop $T /last-details-view-visible-columns string "THUNAR_COLUMN_DATE_MODIFIED,THUNAR_COLUMN_NAME,THUNAR_COLUMN_SIZE,THUNAR_COLUMN_TYPE"
+set_prop $T /last-details-view-column-order string "THUNAR_COLUMN_NAME,THUNAR_COLUMN_DATE_MODIFIED,THUNAR_COLUMN_TYPE,THUNAR_COLUMN_SIZE,THUNAR_COLUMN_SIZE_IN_BYTES,THUNAR_COLUMN_DATE_ACCESSED,THUNAR_COLUMN_DATE_CREATED,THUNAR_COLUMN_DATE_DELETED,THUNAR_COLUMN_RECENCY,THUNAR_COLUMN_LOCATION,THUNAR_COLUMN_GROUP,THUNAR_COLUMN_MIME_TYPE,THUNAR_COLUMN_OWNER,THUNAR_COLUMN_PERMISSIONS"
+set_prop $T /last-details-view-column-widths string "50,50,140,160,50,50,50,50,280,50,50,90,50,160"
+set_prop $T /misc-date-style string "THUNAR_DATE_STYLE_CUSTOM"
+set_prop $T /misc-date-custom-style string "%m/%d/%Y %I:%M %p"
+set_prop $T /misc-folders-first bool true
+set_prop $T /misc-file-size-binary bool true
+set_prop $T /misc-single-click bool false
+set_prop $T /misc-show-delete-action bool true
+set_prop $T /misc-middle-click-in-tab bool true
+set_prop $T /misc-open-new-window-as-tab bool true
+set_prop $T /misc-thumbnail-mode string "THUNAR_THUMBNAIL_MODE_ALWAYS"
+set_prop $T /misc-confirm-close-multiple-tabs bool false
+set_prop $T /shortcuts-icon-size string "THUNAR_ICON_SIZE_24"
+
+# Sidebar: Desktop, Downloads, Documents, Pictures, Music, Videos (parang Quick access)
+xdg-user-dirs-update >/dev/null 2>&1 || true
+mkdir -p "$HOME/.config/gtk-3.0"
+: > "$HOME/.config/gtk-3.0/bookmarks"
+for d in DESKTOP DOWNLOAD DOCUMENTS PICTURES MUSIC VIDEOS; do
+  p=$(xdg-user-dir $d 2>/dev/null)
+  [ -n "$p" ] && [ "$p" != "$HOME" ] && mkdir -p "$p" && \
+    printf 'file://%s %s\n' "$(printf '%s' "$p" | sed 's/ /%20/g')" "$(basename "$p")" >> "$HOME/.config/gtk-3.0/bookmarks"
+done
 
 # --- Power: huwag mag-lock agad ---
 set_prop xfce4-power-manager /xfce4-power-manager/show-tray-icon bool true

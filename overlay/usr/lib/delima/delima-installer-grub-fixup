@@ -12,7 +12,7 @@ if [ ! -d /sys/firmware/efi ]; then
   else
     echo "grub-pc grub-pc/install_devices_empty boolean true" | debconf-set-selections
   fi
-  apt-get install -y --no-download /opt/ie/debs/*.deb || dpkg -i --force-conflicts /opt/ie/debs/*.deb
+  apt-get install -y --no-download /opt/delima/debs/*.deb || dpkg -i --force-conflicts /opt/delima/debs/*.deb
 fi
-rm -rf /opt/ie/debs
+rm -rf /opt/delima/debs
 exit 0

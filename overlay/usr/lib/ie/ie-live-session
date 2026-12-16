@@ -1,9 +1,0 @@
-#!/bin/sh
-# Live USB lang: maglagay ng "Install IE" icon sa Desktop.
-grep -q 'boot=casper' /proc/cmdline || exit 0
-D=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")
-mkdir -p "$D"
-cp /usr/share/applications/ie-install.desktop "$D/"
-chmod +x "$D/ie-install.desktop"
-gio set "$D/ie-install.desktop" metadata::xfce-exe-checksum \
-  "$(sha256sum "$D/ie-install.desktop" | cut -d' ' -f1)" 2>/dev/null || true
