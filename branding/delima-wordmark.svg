@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120">
   <g transform="translate(20,8) scale(0.4)">
     <rect x="8" y="8" width="240" height="240" rx="56" fill="#2b8cff"/>
-    <path d="M60 46 H122 C 178 46 212 84 212 128 C 212 172 178 210 122 210 H60 Z" fill="#ffffff"/>
-    <circle cx="132" cy="128" r="46" fill="#18b6ee"/>
-    <circle cx="132" cy="128" r="19" fill="#0b1630"/>
-    <circle cx="146" cy="113" r="9" fill="#ffffff"/>
+    <path fill="#ffffff" fill-rule="evenodd"
+          d="M64 48 H124 C 180 48 212 86 212 128 C 212 170 180 208 124 208 H64 Z
+             M102 84 V172 H122 C 154 172 172 152 172 128 C 172 104 154 84 122 84 Z"/>
   </g>
   <text x="135" y="80" font-family="DejaVu Sans" font-weight="bold" font-size="60" fill="#ffffff">Delima</text>
   <text x="380" y="80" font-family="DejaVu Sans" font-size="60" fill="#9fd0ff">OS</text>

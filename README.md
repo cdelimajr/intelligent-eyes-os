@@ -13,7 +13,7 @@ Batay sa Ubuntu 24.04 LTS (Debian family) + Xfce desktop.
 
 ## Ano ang Delima OS?
 
-Ang **Delima OS** (dating "IE - Intelligent Eyes") ay isang lightweight na Linux OS na inayos para **gumana at magmukhang Windows**:
+Ang **Delima OS** ay isang lightweight na Linux OS na inayos para **gumana at magmukhang Windows**:
 
 | Parang Windows | Sa Delima |
 |---|---|
