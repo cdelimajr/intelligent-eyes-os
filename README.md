@@ -101,7 +101,7 @@ sudo ./build.sh clean    # burahin ang work/ folder
 | Theme, shortcuts, wallpaper ng bagong user | `overlay/usr/lib/delima/delima-firstrun` |
 | Boot menu ng USB | `iso/boot/grub/grub.cfg` |
 | Installer | `calamares/` |
-| LibreOffice settings (ribbon, fonts, save format) | `overlay/usr/lib/libreoffice/share/registry/delima.xcd` |
+| LibreOffice settings (ribbon, fonts, save format) | `overlay/etc/libreoffice/registry/delima.xcd` |
 | Right-click menu ng File Explorer | `overlay/etc/xdg/Thunar/uca.xml` |
 | "New" na mga file sa right-click | `overlay/etc/skel/Templates/` |
 | Lahat ng ibang setup | `scripts/chroot-setup.sh` |
