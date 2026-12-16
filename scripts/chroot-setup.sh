@@ -249,6 +249,22 @@ rename_app libreoffice-impress.desktop "Delima Slides" "Presentations - opens an
 rename_app libreoffice-startcenter.desktop "Delima Office" "Office suite" "Office;LibreOffice;"
 update-desktop-database /usr/local/share/applications >/dev/null 2>&1 || true
 
+log "LibreOffice: huwag ipakita ang \"What's new\" banner sa unang bukas"
+LOVER=$(dpkg-query -W -f='${Version}' libreoffice-core 2>/dev/null | sed -E 's/^[0-9]+://; s/^([0-9]+\.[0-9]+).*/\1/')
+if [ -n "$LOVER" ]; then
+  cat > /etc/libreoffice/registry/delima-version.xcd <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:data xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oor="http://openoffice.org/2001/registry">
+<dependency file="main"/>
+<oor:component-data oor:name="Setup" oor:package="org.openoffice">
+ <node oor:name="Product">
+  <prop oor:name="ooSetupLastVersion" oor:op="fuse"><value>${LOVER}</value></prop>
+ </node>
+</oor:component-data>
+</oor:data>
+EOF
+fi
+
 log "OS identity (Delima)"
 for f in /usr/lib/os-release /etc/issue /etc/issue.net /etc/legal; do
   [ -e "$f" ] && dpkg-divert --local --rename --add "$f" >/dev/null

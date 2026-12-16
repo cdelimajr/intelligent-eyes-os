@@ -98,7 +98,7 @@ set_prop $T /shortcuts-icon-size string "THUNAR_ICON_SIZE_24"
 xdg-user-dirs-update >/dev/null 2>&1 || true
 mkdir -p "$HOME/.config/gtk-3.0"
 : > "$HOME/.config/gtk-3.0/bookmarks"
-for d in DESKTOP DOWNLOAD DOCUMENTS PICTURES MUSIC VIDEOS; do
+for d in DOWNLOAD DOCUMENTS PICTURES MUSIC VIDEOS; do
   p=$(xdg-user-dir $d 2>/dev/null)
   [ -n "$p" ] && [ "$p" != "$HOME" ] && mkdir -p "$p" && \
     printf 'file://%s %s\n' "$(printf '%s' "$p" | sed 's/ /%20/g')" "$(basename "$p")" >> "$HOME/.config/gtk-3.0/bookmarks"
