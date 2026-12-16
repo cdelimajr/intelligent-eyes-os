@@ -7,3 +7,11 @@ cp /usr/share/applications/delima-install.desktop "$D/"
 chmod +x "$D/delima-install.desktop"
 gio set "$D/delima-install.desktop" metadata::xfce-exe-checksum \
   "$(sha256sum "$D/delima-install.desktop" | cut -d' ' -f1)" 2>/dev/null || true
+# Huwag i-lock o patayin ang screen habang live (lalo na habang nag-i-install)
+sp() { xfconf-query -c "$1" -p "$2" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null || true; }
+sp xfce4-screensaver /saver/enabled bool false
+sp xfce4-screensaver /lock/enabled bool false
+sp xfce4-power-manager /xfce4-power-manager/dpms-enabled bool false
+sp xfce4-power-manager /xfce4-power-manager/lock-screen-suspend-hibernate bool false
+sp xfce4-power-manager /xfce4-power-manager/blank-on-ac int 0
+xset s off -dpms 2>/dev/null || true
